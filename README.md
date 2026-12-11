@@ -4,12 +4,12 @@
 
 ## 原稿とYouTubeの差し替え
 
-1. [記事データ](content/nobuto.json)の `titleLines`、`summary`、`sections`、各施設情報を編集します。出典は `sources` にあります。
-2. `video.id` にYouTubeの動画ID、`title` に動画名、`credit` に配信元を入力します。公園の本編に差し替えたときは、仮動画の案内 `note` も更新します。画像は `image` の参照先、代替テキスト、キャプションをまとめて更新します。
+1. [記事データ](content/nobuto.json)の `titleLines`、`summary`、`sections`、各施設情報を編集します。`summary` で末尾の語句をまとめて折り返したいときは、その直前に `\n` を置きます。出典は `sources` にあります。
+2. `video.id` にYouTubeの動画ID、`title` に動画名、`credit` に配信元を入力します。公園の本編に差し替えたときは、仮動画の案内 `note` も更新します。画像は一覧の組み写真を `image`、記事の表紙を `articleImage`、本文中の写真と説明を各節の `photos` で編集します。
 3. このフォルダーで `python tools/build.py` を実行します。トップ、一覧、記事のHTMLが更新されます。編集元と更新したHTMLを一緒にコミットしてください。
 
 YouTube埋め込みの確認は、サイトのフォルダーで `python -m http.server 8000 --bind 127.0.0.1` を実行し、[ローカルのトップページ](http://127.0.0.1:8000/)から記事を開いて行えます。ローカルファイルを直接開くと、YouTubeの参照元チェックでプレーヤーを表示できない場合があります。記事にはYouTube本体へのリンクもあります。
 
 ## 素材
 
-表紙はこの初版用に制作したAI生成のイメージイラストです。現地の様子や遊具の正確な形状は再現していません。欧文見出しにはArchivo Blackを使用しています。[フォントのライセンス](assets/archivo-black-LICENSE.txt)
+登戸一丁目公園の写真は、提供された現地紹介映像から字幕を除いて切り出しました。トップと公園一覧では、すべり台、ブランコ、白い花の3カットを1枚にまとめています。欧文見出しにはArchivo Blackを使用しています。[フォントのライセンス](assets/archivo-black-LICENSE.txt)

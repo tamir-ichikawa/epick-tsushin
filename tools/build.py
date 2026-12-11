@@ -51,11 +51,10 @@ def ui_icon(key):
             f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{UI_ICONS[key]}</svg>')
 
 
-def art(prefix, sizes):
-    pic = PARK["image"]
+def art(pic, prefix, sizes):
     small, large = [prefix + escape(pic[k]) for k in ("small", "large")]
     return (f'<img class="park-art" src="{small}" srcset="{small} 720w, {large} 1440w" '
-            f'sizes="{sizes}" width="1440" height="960" alt="{escape(pic["alt"])}">')
+            f'sizes="{sizes}" width="{pic.get("width", 1440)}" height="{pic.get("height", 960)}" alt="{escape(pic["alt"])}">')
 
 
 def tag():
@@ -64,6 +63,13 @@ def tag():
 
 def title_lines():
     return "<wbr>".join(f'<span>{escape(line)}</span>' for line in PARK["titleLines"])
+
+
+def wrapped_text(text):
+    lead, *phrases = text.split("\n")
+    return escape(lead) + "".join(
+        f'<wbr><span class="keep-phrase">{escape(phrase)}</span>' for phrase in phrases
+    )
 
 
 def shell(title, desc, prefix, active, body):
@@ -137,10 +143,9 @@ def home():
 
 def story_card(prefix, heading):
     return f"""<a class="listing" href="{prefix}{ARTICLE}">
-    <div class="listing-art">{art(prefix, '(max-width: 680px) 92vw, 410px')}
-      <span class="art-credit">{escape(PARK['image']['caption'])}</span></div>
+    <div class="listing-art">{art(PARK['image'], prefix, '(max-width: 680px) 92vw, 410px')}</div>
     <div class="listing-content">{tag()}<{heading} class="headline">{title_lines()}</{heading}>
-      <p>{escape(PARK['summary'])}</p><span class="read-more">記事を読む {ARROW}</span></div></a>"""
+      <p>{wrapped_text(PARK['summary'])}</p><span class="read-more">記事を読む {ARROW}</span></div></a>"""
 
 
 def category_page(slug):
@@ -160,8 +165,14 @@ def article_page():
     park = PARK
     sections = []
     for section in park["sections"]:
-        paragraphs = "".join(f'<p>{escape(p)}</p>' for p in section["paragraphs"])
-        sections.append(f'<section><h2>{escape(section["heading"])}</h2>{paragraphs}</section>')
+        paragraphs = "".join(f'<p>{wrapped_text(p)}</p>' for p in section["paragraphs"])
+        photos = "".join(
+            f'<figure><img src="../../{escape(photo["src"])}" width="864" height="486" loading="lazy" '
+            f'alt="{escape(photo["alt"])}"><figcaption>{escape(photo["caption"])}</figcaption></figure>'
+            for photo in section.get("photos", [])
+        )
+        gallery = f'<div class="section-photos">{photos}</div>' if photos else ""
+        sections.append(f'<section><h2>{escape(section["heading"])}</h2>{paragraphs}{gallery}</section>')
     facts = [("公園名", park["name"] + "（" + park["reading"] + "）"), ("所在地", park["address"]),
              ("アクセス", park["access"]), ("広さ", park["area"]), ("主な遊具", park["equipment"])]
     rows = "".join(f'<div><dt>{key}</dt><dd>{escape(value)}</dd></div>' for key, value in facts)
@@ -172,9 +183,10 @@ def article_page():
         raise ValueError("YouTubeの動画IDは11文字で指定してください。")
     video_name = escape(video["credit"] + "「" + video["title"] + "」")
     video_url = "https://www.youtube.com/watch?v=" + video["id"]
+    cover = park.get("articleImage", park["image"])
     body = f"""{breadcrumb('../../', 'parks', park['name'])}<article class="article">
-    <header class="article-head">{tag()}<h1 class="headline">{title_lines()}</h1><p>{escape(park['summary'])}</p></header>
-    <figure class="article-cover">{art('../../', '(max-width: 900px) 94vw, 900px')}<figcaption>{escape(park['image']['caption'])}</figcaption></figure>
+    <header class="article-head">{tag()}<h1 class="headline">{title_lines()}</h1><p>{wrapped_text(park['summary'])}</p></header>
+    <figure class="article-cover">{art(cover, '../../', '(max-width: 900px) 94vw, 900px')}<figcaption>{escape(cover.get('caption', ''))}</figcaption></figure>
     <nav class="article-nav" aria-label="記事内メニュー"><a href="#info">公園の基本情報 ↓</a><a href="#movie">動画を見る ↓</a></nav>
     <div class="reading">{''.join(sections)}
     <section id="info"><h2>公園の基本情報</h2><dl class="facts">{rows}</dl><a class="text-link" href="{escape(map_url)}">地図で場所を見る {ARROW}</a></section>
@@ -182,7 +194,7 @@ def article_page():
     <a class="text-link" href="{video_url}">{video_name}をYouTubeで見る {ARROW}</a></section>
     <aside class="sources"><h2>参考にした公開情報</h2><ul>{sources}</ul></aside>
     <a class="back" href="../index.html">← 公園の記事一覧へ</a></div></article>"""
-    return shell("".join(park["titleLines"]) + "｜EPICK通信", park["summary"], "../../", "article", body)
+    return shell("".join(park["titleLines"]) + "｜EPICK通信", park["summary"].replace("\n", ""), "../../", "article", body)
 
 
 def main():

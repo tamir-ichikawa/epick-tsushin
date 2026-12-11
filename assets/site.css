@@ -94,11 +94,9 @@ a, summary { -webkit-tap-highlight-color: #23cfc638 }
 .section-heading::after { content: ""; display: block; width: 34px; height: 5px; margin: 11px auto 0; background: repeating-linear-gradient(120deg,transparent 0 3px,var(--ink) 3px 5px,transparent 5px 8px) }
 .listing { display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1.35fr); border: var(--stroke); background: white; border-radius: 13px; overflow: hidden; box-shadow: 3px 4px var(--ink); transition: box-shadow .18s, transform .18s }
 .listing:hover { box-shadow: 4px 6px var(--ink); transform: translateY(-2px) }
-.listing-art { position: relative; border-right: var(--stroke); min-height: 100% }
+.listing-art { display: grid; align-content: center; align-self: stretch; border-right: var(--stroke); background: var(--paper) }
 .park-art { width: 100%; height: auto }
-.listing-art img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 52% 65% }
-.art-credit { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; border-radius: 3px; background: #fffffff0; font-size: .64rem; font-weight: 700 }
-.listing-content { padding: clamp(17px, 2.2vw, 33px) }
+.listing-content { align-self: center; padding: clamp(17px, 2.2vw, 33px) }
 .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .78rem; font-weight: 750 }
 .tag { padding: 0 11px; border: 1px solid; border-radius: 20px; background: #a5e7ac; font-weight: 800 }
 .location { display: inline-flex; align-items: center; gap: 3px }
@@ -107,6 +105,7 @@ a, summary { -webkit-tap-highlight-color: #23cfc638 }
 .headline span { display: inline-block; max-width: 100% }
 .listing .headline { margin: 11px 0 8px }
 .listing p { color: var(--muted); font-size: .94rem; line-height: 1.8 }
+.keep-phrase { display: inline-block; max-inline-size: 100%; vertical-align: top; text-wrap: balance }
 .read-more, .text-link, .back { display: inline-flex; gap: 8px; align-items: center; font-weight: 750 }
 .read-more { margin-top: 14px; font-size: .84rem }
 .arrow { display: inline-grid; place-items: center; width: 25px; height: 25px; border: 1px solid currentColor; border-radius: 50%; font: 400 1.06rem/1 Arial,sans-serif; flex: none }
@@ -146,8 +145,11 @@ footer { background: white }
 .article-head h1 { font-size: clamp(1.8rem, 3.5vw, 3.1rem); margin: 13px 0 12px }
 .article-head p, .reading p { color: #323537; line-height: 1.95 }
 .article-cover { width: min(calc(100% - 2 * var(--gut)), 900px); margin-inline: auto }
-.article-cover img { aspect-ratio: 2.15; object-fit: cover; object-position: 50% 63%; border: var(--stroke); border-radius: 12px; box-shadow: 2px 3px var(--ink) }
+.article-cover img { border: var(--stroke); border-radius: 12px; box-shadow: 2px 3px var(--ink) }
 figcaption { text-align: right; margin: 7px 0; color: var(--muted); font-size: .74rem }
+.section-photos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 18px }
+.section-photos img { width: 100%; height: auto; border: var(--stroke); border-radius: 8px }
+.section-photos figcaption { text-align: left; font-size: .83rem }
 .article-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; padding-block: 14px }
 .article-nav a { padding: 9px 20px; border: var(--stroke); border-radius: 30px; font-weight: 750; background: var(--paper) }
 .article-nav a:hover { background: #ffecac }
@@ -204,7 +206,6 @@ figcaption { text-align: right; margin: 7px 0; color: var(--muted); font-size: .
   .section-heading h2, .category-heading h1 { font-size: .88rem }
   .listing { grid-template-columns: 1fr }
   .listing-art { border-right: 0; border-bottom: var(--stroke); min-height: 0 }
-  .listing-art img { position: static; aspect-ratio: 1.96; height: auto; object-fit: cover }
   .listing-content { padding: 16px 18px 18px }
   .listing .headline { font-size: 1.42rem }
   .tiles { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px }
@@ -214,11 +215,13 @@ figcaption { text-align: right; margin: 7px 0; color: var(--muted); font-size: .
   .tile-name { font-size: .86rem }
   .foot { padding-block: 18px }
   .article-head { padding-block: 10px 16px }
-  .article-cover img { aspect-ratio: 1.55 }
   .article-nav { padding-block: 8px; justify-content: flex-start }
   .article-nav a { font-size: .87rem; padding: 8px 13px }
   .reading section { margin-top: 26px }
   .facts dt, .facts dd { padding: 9px }
+}
+@media (max-width: 500px) {
+  .section-photos { grid-template-columns: 1fr; gap: 10px }
 }
 @media (max-width: 375px) {
   .hero-actions { flex-direction: column; align-items: stretch; width: fit-content; margin-inline: auto }
